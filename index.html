@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WeatherCast Pro | Tripura Weather Forecast</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body class="clear">
+    <!-- Background layers for parallax effect -->
+    <div class="bg-layer-1"></div>
+    <div class="bg-layer-2"></div>
+    <div class="bg-layer-3"></div>
+
+    <!-- Weather animations -->
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+
+    <div class="rain" id="rain-animation"></div>
+    <div class="snow" id="snow-animation"></div>
+    <div class="sun" id="sun-animation"></div>
+    <div class="lightning" id="lightning-animation"></div>
+
+    <!-- Particle effects -->
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo floating">
+                <i class="fas fa-cloud-sun"></i>
+                <h1>WEATHER BAAZ</h1>
+            </div>
+            <div class="search-container">
+                <input type="text" id="city-input" placeholder="Search for a city in Tripura..." />
+                <button id="search-btn"><i class="fas fa-search"></i> Search</button>
+            </div>
+        </header>
+
+        <div class="loading" id="loading">
+            <i class="fas fa-spinner"></i>
+            <p>Loading weather data...</p>
+        </div>
+
+        <div class="error-message" id="error-message">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p>City not found. Please try again.</p>
+        </div>
+
+        <div class="main-content" id="main-content">
+            <div class="current-weather">
+                <div class="location">
+                    <div>
+                        <h2 id="city-name">Agartala</h2>
+                        <p id="current-date">Monday, June 10, 2023</p>
+                    </div>
+                    <div id="current-time">10:30 AM</div>
+                </div>
+                <div class="weather-main">
+                    <div class="temperature">
+                        <span id="current-temp">32</span>°C
+                    </div>
+                    <div>
+                        <div class="weather-icon" id="weather-icon">
+                            <i class="fas fa-sun sun"></i>
+                        </div>
+                        <p id="weather-desc">Sunny</p>
+                    </div>
+                </div>
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <i class="fas fa-wind"></i>
+                        <div>
+                            <p>Wind</p>
+                            <p id="wind-speed">12 km/h</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-tint"></i>
+                        <div>
+                            <p>Humidity</p>
+                            <p id="humidity">45%</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-temperature-low"></i>
+                        <div>
+                            <p>Feels Like</p>
+                            <p id="feels-like">35°C</p>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-compress-arrows-alt"></i>
+                        <div>
+                            <p>Pressure</p>
+                            <p id="pressure">1012 hPa</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="forecast-container">
+                <div class="hourly-forecast">
+                    <h3 class="section-title"><i class="fas fa-clock"></i> Hourly Forecast</h3>
+                    <div class="hourly-cards" id="hourly-forecast">
+                        <!-- Hourly forecast cards will be inserted here by JavaScript -->
+                    </div>
+                </div>
+                <div class="daily-forecast">
+                    <h3 class="section-title"><i class="fas fa-calendar-alt"></i> 5-Day Forecast</h3>
+                    <div class="daily-cards" id="daily-forecast">
+                        <!-- Daily forecast cards will be inserted here by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="additional-info">
+                <div class="sun-moon">
+                    <h3 class="section-title"><i class="fas fa-sun"></i> Sun & Moon</h3>
+                    <div class="sun-moon-details">
+                        <div class="sun-moon-item">
+                            <i class="fas fa-sun"></i>
+                            <p>Sunrise</p>
+                            <p id="sunrise">5:42 AM</p>
+                        </div>
+                        <div class="sun-moon-item">
+                            <i class="fas fa-moon"></i>
+                            <p>Sunset</p>
+                            <p id="sunset">7:15 PM</p>
+                        </div>
+                        <div class="sun-moon-item">
+                            <i class="fas fa-moon moon-icon"></i>
+                            <p>Moon Phase</p>
+                            <p id="moon-phase">Waxing Crescent</p>
+                        </div>
+                        <div class="sun-moon-item">
+                            <i class="fas fa-cloud-sun"></i>
+                            <p>UV Index</p>
+                            <p id="uv-index">5</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="air-quality">
+                    <h3 class="section-title"><i class="fas fa-wind"></i> Air Quality</h3>
+                    <div class="aqi-value" id="aqi-value">45</div>
+                    <div class="aqi-status good" id="aqi-status">Good</div>
+                    <div class="pollutants">
+                        <div class="pollutant">
+                            <span>Visibility</span>
+                            <span id="visibility">10 km</span>
+                        </div>
+                        <div class="pollutant">
+                            <span>Cloudiness</span>
+                            <span id="cloudiness">20%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 WEATHER BAAZ | Tripura Weather Data & Forecast</p>
+        </footer>
+    </div>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
